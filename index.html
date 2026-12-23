@@ -403,8 +403,8 @@ form.fm{background:#fff;border:1px solid var(--line);border-radius:18px;padding:
 <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
 <label class="full">Service<select id="f-service" name="service" required><option value="">Select a service</option><option>HVAC design</option><option>Supply</option><option>Installation</option><option>Testing and commissioning</option><option>Maintenance</option><option>Other</option></select></label>
 <label class="full">Project requirements<textarea id="f-message" name="message" required></textarea></label>
-<div class="bt"><button class="btn" type="submit">Open email enquiry <span class="ar">→</span></button><button class="btn ghost" type="button" id="copyq">Copy enquiry</button></div>
-<p class="ok" id="status" role="status">Opens your email application with the enquiry filled in. No data is submitted automatically. You can also email info@lacengineers.com directly.</p>
+<div class="bt"><button class="btn" type="submit">Send enquiry on WhatsApp <span class="ar">→</span></button><button class="btn ghost" type="button" id="copyq">Copy enquiry</button></div>
+<p class="ok" id="status" role="status">Opens WhatsApp with your enquiry ready. Review it and tap Send.</p>
 </form>
 </section>
 </section>
@@ -631,11 +631,11 @@ const form=document.getElementById('quote'),st=document.getElementById('status')
 const body=()=>{const d=new FormData(form);return [...d.entries()].map(([k,v])=>`${k[0].toUpperCase()+k.slice(1)}: ${v}`).join('\n')};
 const valid=()=>{let ok=true;form.querySelectorAll('[required]').forEach(f=>{const bad=!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value));f.classList.toggle('err',bad);f.setAttribute('aria-invalid',String(bad));if(bad&&ok){f.focus();ok=false}});return ok};
 form.addEventListener('submit',e=>{e.preventDefault();if(!valid()){st.className='ok';st.textContent='Please complete the highlighted fields.';return}
-const d=new FormData(form);const url='mailto:info@lacengineers.com?subject='+encodeURIComponent('HVAC project enquiry — '+d.get('company'))+'&body='+encodeURIComponent(body());
-st.className='ok good';st.textContent='Your email application should open with the enquiry filled in. Review and send it there — or email info@lacengineers.com / call +91 98667 75432 directly.';
+const d=new FormData(form);const url='https://wa.me/919866775432?text='+encodeURIComponent('HVAC project enquiry\n\n'+body());
+st.className='ok good';st.textContent='WhatsApp is opening with your enquiry ready. Review the details and tap Send to deliver it to LAC Engineers.';
 try{const a=document.createElement('a');a.href=url;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}catch(err){}});
 form.addEventListener('input',e=>{if(e.target.classList.contains('err')&&e.target.value.trim())e.target.classList.remove('err')});
-document.getElementById('copyq').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('To: info@lacengineers.com\n\n'+body());st.className='ok good';st.textContent='Enquiry copied. Paste it into an email to info@lacengineers.com.'}catch(err){st.className='ok';st.textContent='Copying is not available here. Please email info@lacengineers.com directly.'}});
+document.getElementById('copyq').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('WhatsApp enquiry for +91 98667 75432\n\n'+body());st.className='ok good';st.textContent='Enquiry copied. Paste it into your WhatsApp chat with +91 98667 75432.'}catch(err){st.className='ok';st.textContent='Copying is not available here. Open WhatsApp and message +91 98667 75432.'}});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
