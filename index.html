@@ -220,7 +220,7 @@ header{position:sticky;top:0;z-index:50;background:#ffffffee;backdrop-filter:blu
 @media(max-width:700px){.chip{padding:14px 20px;font-size:15px;gap:12px}.chip i{width:40px;height:40px}.chip i.lg{width:60px;height:40px}}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(max-width:700px){.about-founder-hero>.about-founder-desktop{display:none}.about-founder-hero>.about-founder-mobile{display:block;width:100%;height:auto}}</style>
-<section class="wrap"><div class="head"><div class="rv"><span class="kicker">Our valued clients</span><h2>Trusted by <span class="hl">22+ leading organizations</span></h2></div><a class="btn ghost rv" href="#clients">View all clients <span class="ar">→</span></a></div>
+<section class="wrap"><div class="head"><div class="rv"><span class="kicker">Our valued clients</span><h2><span class="hl">30+</span></h2></div><a class="btn ghost rv" href="#clients">View all clients <span class="ar">→</span></a></div>
 <div style="margin-top:44px"><div class="mq"><div class="tr" data-render="mq1"></div></div><div class="mq rev" style="margin-top:24px"><div class="tr" data-render="mq2"></div></div></div></section>
 
 <style>
@@ -518,7 +518,7 @@ dinfo:()=>discs.map((d,i)=>`<div class="dif k-${d.k}${i?'':' act'}" role="tabpan
 kin:()=>{const one=discs.map((d,i)=>`<span class="kw k-${d.k}${i%2?' o':''}">${ic(d.i)}${d.n}</span>`).join('');return one+one+one+one},
 drows:()=>discs.map((d,i)=>`<article class="drow k-${d.k}"><div class="stage rv ${i%2?'r':'l'}">${scene(d.k,'b',1)}<span class="schip">${d.n} · illustrative</span></div><div class="rv ${i%2?'l':'r'}"><span class="dn">${ic(d.i)}Discipline 0${i+1}</span><h3>${d.n}</h3><p class="tg"><span class="hl">${d.tag}</span></p><p>${d.d}</p><ul class="ticks">${d.p.map(x=>`<li>${x}</li>`).join('')}</ul><div class="ideal">Ideal for ${d.f.map(x=>`<span>${x}</span>`).join('')}</div><div class="acts" style="margin-top:24px"><a class="btn" href="#contact">Enquire about ${d.n.toLowerCase()} <span class="ar">→</span></a></div></div></article>`).join(''),
 services:()=>services.map(([t,d,k],i)=>`<article class="card fill rv" style="--d:${(i%3)*.1}s"><span class="sym">${ic(k)}</span><span class="no">0${i+1}</span><h3>${t}</h3><p>${d}</p></article>`).join(''),
-sectors:()=>sectors.map(([t,d,s],i)=>`<article class="sct rv" style="--d:${(i%3)*.1}s"><div class="im" style="background-image:var(--${s})" role="img" aria-label="Illustrative ${t}"></div><div class="bd"><h3>${t}</h3><p>${d}</p></div></article>`).join(''),
+sectors:()=>sectors.map(([t,d,s],i)=>`<article class="sct rv" style="--d:${(i%3)*.1}s"><div class="im" style="background-image:url(sector-images/${s}.png)" role="img" aria-label="Illustrative ${t}"></div><div class="bd"><h3>${t}</h3><p>${d}</p></div></article>`).join(''),
 why:()=>why.map(([t,d,k],i)=>`<div class="wy rv" style="--d:${i*.1}s"><span class="sym">${ic(k)}</span><h3>${t}</h3><p>${d}</p></div>`).join(''),
 process:()=>process.map(([t,d],i)=>`<div class="st"><span class="dot">0${i+1}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join(''),
 mq1:()=>(r1.map(chip).join('')).repeat(2),
